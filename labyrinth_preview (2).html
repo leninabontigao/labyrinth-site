@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labyrinth — Books That Actually Help</title>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --coral:#C44B2B;--coral-d:#9A3520;--teal:#0F6E56;--amber:#854F0B;--amber-l:#FAC775;
+  --ink:#1A1917;--ink-mid:#5A5854;--paper:#FFFEF5;--paper-2:#FDF8EC;--paper-3:#F5F0E3;
+  --sticky-y:#FAF3A0;--sticky-g:#C8F5C0;--sticky-p:#E8D5F5;--sticky-b:#C5E8FF;
+}
+body{font-family:'Source Sans 3',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(180,200,255,0.08) 27px,rgba(180,200,255,0.08) 28px);pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:1000;background:rgba(255,254,245,0.97);border-bottom:2.5px solid var(--ink);padding:0 24px}
+.nav-inner{max-width:1100px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;font-style:italic;color:var(--ink);text-decoration:none;transform:rotate(-1deg);display:inline-block;transition:transform .2s}
+.logo:hover{transform:rotate(1deg) scale(1.05)}
+.logo span{color:var(--coral)}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--coral)}
+.nav-cta{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--coral);color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:all .15s;display:inline-block}
+.nav-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+
+/* HERO */
+.hero{min-height:100vh;padding:80px 24px 60px;display:flex;align-items:center;position:relative;z-index:1;background:var(--paper)}
+.hero::after{content:'';position:absolute;top:80px;right:40px;width:140px;height:140px;border:3px dashed rgba(196,75,43,.15);border-radius:50%;transform:rotate(15deg);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center;width:100%}
+.hero-eyebrow{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.hero-eyebrow::before{content:'→'}
+.hero-title{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:clamp(36px,5vw,62px);line-height:1.05;color:var(--ink);margin-bottom:12px}
+.hero-title .word-out{color:var(--coral);display:inline-block;transform:rotate(-2deg)}
+.hero-sub{font-family:'Source Sans 3',sans-serif;font-size:16px;color:var(--ink-mid);line-height:1.75;margin-bottom:32px;max-width:480px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-marker{font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;border:2.5px solid var(--ink);transition:all .15s}
+.btn-marker.ghost{background:var(--sticky-y);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(.5deg)}
+.btn-marker.ghost:hover{transform:rotate(-.5deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+
+/* BOOK CARD */
+.book-card-wrap{position:relative}
+.tape{position:absolute;z-index:10;background:rgba(250,199,117,.6);border-left:1px solid rgba(180,140,40,.2);border-right:1px solid rgba(180,140,40,.2)}
+.tape-top{width:60px;height:20px;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg)}
+.tape-corner{width:46px;height:16px;bottom:-7px;right:28px;transform:rotate(3deg)}
+.book-card{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:4px;padding:24px;box-shadow:6px 6px 0 var(--ink);transform:rotate(1deg);transition:transform .2s,box-shadow .2s;position:relative}
+.book-card:hover{transform:rotate(0deg) translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.book-cover-sketch{background:var(--ink);border-radius:4px;padding:24px 20px;margin-bottom:18px;position:relative;overflow:hidden;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.book-cover-sketch::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:var(--coral);opacity:.2}
+.cover-niche{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);position:relative}
+.cover-title-text{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:20px;color:#fff;line-height:1.15;position:relative}
+.cover-sub-text{font-family:'Source Sans 3',sans-serif;font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;position:relative}
+.cover-author{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);position:relative}
+.book-tagline{font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--ink-mid);line-height:1.65;margin-bottom:14px}
+.sticky-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.sticky-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);border-radius:3px}
+.sticky-tag.y{background:var(--sticky-y);transform:rotate(-1deg)}
+.sticky-tag.g{background:var(--sticky-g);transform:rotate(1deg)}
+.sticky-tag.b{background:var(--sticky-b);transform:rotate(-.5deg)}
+.buy-stack{display:flex;flex-direction:column;gap:8px}
+.buy-btn-sketch{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:10px 14px;border-radius:6px;text-decoration:none;border:2.5px solid var(--ink);transition:all .15s}
+.buy-btn-sketch:hover{transform:translate(-1px,-1px)}
+.buy-gumroad{background:#FF6EFF;color:#1A1917;box-shadow:3px 3px 0 var(--ink)}
+.buy-gumroad:hover{box-shadow:5px 5px 0 var(--ink)}
+.buy-raket{background:#FF6A00;color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.buy-raket:hover{box-shadow:5px 5px 0 var(--ink)}
+.buy-kdp{background:var(--sticky-y);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+/* DOODLES */
+.doodle{position:absolute;pointer-events:none;color:rgba(26,25,23,.18);z-index:0;font-family:'Source Sans 3',sans-serif}
+
+/* ABOUT */
+.about-section{padding:72px 24px;background:var(--paper-2);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);position:relative;z-index:1}
+.about-inner{max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:48px}
+.section-label{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:700;color:var(--coral);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.section-label::before{content:'✏️';font-size:13px}
+.section-title{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:clamp(26px,3.5vw,42px);color:var(--ink);line-height:1.1}
+.section-title .scratch{color:var(--coral)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-text p{font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--ink-mid);line-height:1.75;margin-bottom:16px}
+.about-text strong{color:var(--ink);font-weight:700}
+.highlight-box{background:var(--sticky-y);border:2.5px solid var(--ink);border-radius:4px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);margin-top:20px;transform:rotate(-.5deg);position:relative}
+.highlight-box::before{content:'★ note to self';font-family:'Source Sans 3',sans-serif;font-size:11px;color:var(--ink-mid);position:absolute;top:-17px;left:10px}
+.highlight-box p{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:15px;color:var(--ink);line-height:1.5;margin:0!important}
+.niche-board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.niche-sticky{border:2.5px solid var(--ink);border-radius:3px;padding:14px;position:relative;transition:transform .2s,box-shadow .2s}
+.niche-sticky:hover{transform:translate(-2px,-2px) rotate(0deg)!important;box-shadow:5px 5px 0 var(--ink)!important}
+.niche-sticky.s1{background:var(--sticky-y);transform:rotate(-1deg);box-shadow:3px 3px 0 var(--ink)}
+.niche-sticky.s2{background:var(--sticky-g);transform:rotate(1.5deg);box-shadow:3px 3px 0 var(--ink)}
+.niche-sticky.s3{background:var(--sticky-b);transform:rotate(-.5deg);box-shadow:3px 3px 0 var(--ink)}
+.niche-sticky.s4{background:var(--sticky-p);transform:rotate(1deg);box-shadow:3px 3px 0 var(--ink)}
+.niche-sticky.s5{background:#FFD6CC;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink);grid-column:1/-1}
+.niche-sticky h4{font-family:'Playfair Display',serif;font-weight:700;font-size:13px;color:var(--ink);margin-bottom:4px}
+.niche-sticky p{font-family:'Source Sans 3',sans-serif;font-size:11px;color:var(--ink-mid);line-height:1.5}
+
+/* FEATURED BOOK */
+.book-section{padding:80px 24px;background:var(--paper);position:relative;z-index:1}
+.book-section-inner{max-width:1100px;margin:0 auto}
+.featured-layout{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start;margin-top:44px}
+.big-book-wrap{position:relative}
+.big-book-cover{background:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:36px 28px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:7px 7px 0 var(--coral);transition:box-shadow .2s,transform .2s}
+.big-book-cover:hover{box-shadow:10px 10px 0 var(--coral);transform:translate(-1px,-1px)}
+.big-book-cover::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:var(--coral);opacity:.12}
+.bbc-eyebrow{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);position:relative}
+.bbc-title{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:28px;color:#fff;line-height:1.1;position:relative}
+.bbc-sub{font-family:'Source Sans 3',sans-serif;font-size:12px;color:rgba(255,255,255,.45);margin-top:8px;position:relative}
+.bbc-author{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);position:relative}
+.avail-tag{display:inline-block;background:var(--coral);color:#fff;font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:4px;position:relative;border:2px solid rgba(255,255,255,.2)}
+.book-detail h3{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:24px;color:var(--ink);line-height:1.2;margin-bottom:12px}
+.book-detail .tagline{font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--ink-mid);line-height:1.75;margin-bottom:24px}
+.checklist-label{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:700;color:var(--ink);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.checklist-label::before{content:'✓';color:var(--teal)}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.checklist li{display:flex;align-items:flex-start;gap:10px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--ink-mid);line-height:1.5}
+.checkmark{width:20px;height:20px;background:var(--teal);border:2px solid var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;box-shadow:2px 2px 0 var(--ink)}
+.checkmark svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.buy-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.buy-row .buy-btn-sketch.buy-kdp{grid-column:1/-1}
+
+/* COMING SOON */
+.coming-section{padding:72px 24px 80px;background:var(--paper-3);border-top:2.5px solid var(--ink);position:relative;z-index:1}
+.coming-inner{max-width:1100px;margin:0 auto}
+.coming-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:44px;flex-wrap:wrap;gap:16px}
+.coming-note{font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--ink-mid);max-width:260px;line-height:1.6;transform:rotate(1deg);background:var(--sticky-y);border:2px solid var(--ink);padding:11px 14px;box-shadow:3px 3px 0 var(--ink);border-radius:3px;margin-top:6px}
+.coming-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.coming-card{border:2.5px solid var(--ink);border-radius:4px;padding:22px;position:relative;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.coming-card:hover{transform:translate(-3px,-3px) rotate(0deg)!important}
+.coming-card.cc1{background:var(--sticky-g);transform:rotate(-1deg);box-shadow:4px 4px 0 var(--ink)}
+.coming-card.cc1:hover{box-shadow:7px 7px 0 var(--ink)}
+.coming-card.cc2{background:var(--sticky-b);transform:rotate(.8deg);box-shadow:4px 4px 0 var(--ink)}
+.coming-card.cc2:hover{box-shadow:7px 7px 0 var(--ink)}
+.coming-card.cc3{background:#FFD6CC;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--ink)}
+.coming-card.cc3:hover{box-shadow:7px 7px 0 var(--ink)}
+.coming-card.cc4{background:var(--sticky-p);transform:rotate(.5deg);box-shadow:4px 4px 0 var(--ink)}
+.coming-card.cc4:hover{box-shadow:7px 7px 0 var(--ink)}
+.coming-card .pin{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);box-shadow:1px 1px 0 var(--ink)}
+.coming-card .cc-niche{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:9px;display:flex;align-items:center;gap:4px}
+.coming-card .cc-niche::before{content:'#';color:var(--coral)}
+.coming-card h3{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:16px;color:var(--ink);margin-bottom:7px;line-height:1.25}
+.coming-card p{font-family:'Source Sans 3',sans-serif;font-size:12px;color:var(--ink-mid);line-height:1.6}
+.coming-soon-label{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:700;color:var(--ink-mid);letter-spacing:.08em;text-transform:uppercase;margin-top:12px;display:flex;align-items:center;gap:4px}
+.coming-soon-label::before{content:'⏳';font-size:10px}
+
+/* EMAIL */
+.email-section{padding:80px 24px;background:var(--ink);position:relative;z-index:1;overflow:hidden;text-align:center}
+.email-section::before{content:'✉';position:absolute;top:-20px;right:60px;font-size:180px;color:rgba(255,255,255,.02);pointer-events:none}
+@media(max-width:600px){.email-section::before{display:none}}
+.email-inner{max-width:560px;margin:0 auto;position:relative}
+.email-section .section-label{justify-content:center;color:var(--amber-l)}
+.email-section .section-label::before{content:'📬'}
+.email-section .section-title{color:#fff}
+.email-sub{font-family:'Source Sans 3',sans-serif;font-size:15px;color:rgba(255,255,255,.5);margin:14px 0 32px;line-height:1.75}
+.email-note{font-family:'Source Sans 3',sans-serif;font-size:12px;color:rgba(255,255,255,.3);margin-top:16px}
+.btn-notify{font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;background:var(--coral);color:#fff;padding:15px 36px;border-radius:8px;text-decoration:none;display:inline-block;border:2.5px solid rgba(255,255,255,.3);box-shadow:4px 4px 0 rgba(255,255,255,.15);transition:all .15s;transform:rotate(-.5deg)}
+.btn-notify:hover{transform:rotate(.5deg) translate(-2px,-2px);box-shadow:6px 6px 0 rgba(255,255,255,.2)}
+
+/* FOOTER */
+footer{background:var(--paper-3);border-top:2.5px solid var(--ink);padding:36px 24px;position:relative;z-index:1}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:20px;color:var(--ink);text-decoration:none;display:inline-block}
+.footer-logo span{color:var(--coral)}
+.footer-links{display:flex;gap:24px;list-style:none}
+.footer-links a{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mid);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--coral)}
+.footer-copy{font-family:'Source Sans 3',sans-serif;font-size:12px;color:var(--ink-mid)}
+
+/* ANIMATIONS */
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.25s}.delay-3{animation-delay:.4s}.delay-4{animation-delay:.55s}
+.float-slow{animation:float 6s ease-in-out infinite;--r:-2deg}
+.float-med{animation:float 4.5s ease-in-out infinite;--r:1deg;animation-delay:.8s}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .featured-layout{grid-template-columns:1fr;gap:36px}
+  .buy-row{grid-template-columns:1fr}
+  .buy-row .buy-btn-sketch.buy-kdp{grid-column:auto}
+  .nav-links{display:none}
+}
+@media(max-width:560px){
+  .niche-board{grid-template-columns:1fr}
+  .niche-sticky.s5{grid-column:auto}
+  .coming-header{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo">Lab<span>y</span>rinth</a>
+    <ul class="nav-links">
+      <li><a href="#books">Books</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#coming">What's Next</a></li>
+    </ul>
+    <a href="https://leninabontigao.gumroad.com/subscribe" target="_blank" class="nav-cta">Get Free Updates →</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="doodle float-slow" style="top:100px;right:14%;font-size:38px;--r:-3deg">★</div>
+  <div class="doodle float-med" style="top:200px;left:6%;font-size:24px;--r:5deg">✦</div>
+  <div class="doodle float-slow" style="bottom:120px;right:10%;font-size:20px;--r:2deg;color:rgba(196,75,43,.2)">◎</div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow fade-up">practical guides for real people</div>
+      <h1 class="hero-title fade-up delay-1">Books that help you<br>find your <span class="word-out">way out.</span></h1>
+      <p class="hero-sub fade-up delay-2">For the ones figuring it out — one chapter at a time.</p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="https://leninabontigao.gumroad.com/subscribe" target="_blank" class="btn-marker ghost">Get Free Updates 📬</a>
+      </div>
+    </div>
+
+    <div class="book-card-wrap fade-up delay-4">
+      <div class="tape tape-top"></div>
+      <div class="tape tape-corner"></div>
+      <div class="book-card float-med">
+        <div class="book-cover-sketch">
+          <div class="cover-niche">Personal Finance · Vol. 01</div>
+          <div>
+            <div class="cover-title-text">Emergency Fund<br>Playbook</div>
+            <div class="cover-sub-text">Your 90-Day Safety Net Blueprint</div>
+          </div>
+          <div class="cover-author">By Labyrinth</div>
+        </div>
+        <p class="book-tagline">Build 3 months of expenses as a safety net — even if you're living paycheck to paycheck. Comes with an interactive workbook.</p>
+        <div class="sticky-tags">
+          <span class="sticky-tag y">💸 Finance</span>
+          <span class="sticky-tag g">90-Day Plan</span>
+          <span class="sticky-tag b">Workbook Included</span>
+        </div>
+        <div class="buy-stack">
+          <a href="https://gum.co/u/qcbof8hj" target="_blank" class="buy-btn-sketch buy-gumroad">Get on Gumroad ✏️</a>
+          <a class="buy-btn-sketch buy-raket" style="opacity:.5;cursor:not-allowed;">RaketPH — Coming Soon ⏳</a>
+          <a class="buy-btn-sketch buy-kdp" style="opacity:.5;cursor:not-allowed;">Amazon KDP — Coming Soon ⏳</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="section-header">
+      <div class="section-label">About Labyrinth</div>
+      <h2 class="section-title">Life doesn't come<br>with a manual.<br><span class="scratch">We write one.</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Labyrinth started with one question: why is nobody writing the guides we actually need?</p>
+        <p>Written from the trenches, not the classroom. For anyone figuring it out the hard way.</p>
+        <p>We write things you can do, not just think about. Every book comes with a workbook — so you don't just read, you act. You don't need to have it all figured out. You just need somewhere to start.</p>
+        <div class="highlight-box">
+          <p>Every book comes with a built-in workbook so you actually use what you learn. 📓</p>
+        </div>
+      </div>
+      <div>
+        <div class="niche-board">
+          <div class="niche-sticky s1"><h4>💸 Personal Finance</h4><p>Emergency funds, budgeting, debt freedom, wealth building</p></div>
+          <div class="niche-sticky s2"><h4>🧠 Mindset</h4><p>Habits, discipline, confidence, emotional resilience</p></div>
+          <div class="niche-sticky s3"><h4>💪 Health</h4><p>Sustainable fitness, sleep, mental health fundamentals</p></div>
+          <div class="niche-sticky s4"><h4>❤️ Relationships</h4><p>Communication, boundaries, dating, family</p></div>
+          <div class="niche-sticky s5"><h4>🚀 Business & Marketing</h4><p>Side hustles, freelancing, online income, brand building</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-section" id="books">
+  <div class="book-section-inner">
+    <div class="section-label">Featured Book</div>
+    <h2 class="section-title">Start <span class="scratch">here.</span></h2>
+    <div class="featured-layout">
+      <div class="big-book-wrap">
+        <div class="big-book-cover">
+          <div><div class="bbc-eyebrow">Personal Finance · Vol. 01</div></div>
+          <div>
+            <div class="bbc-title">Emergency Fund<br>Playbook</div>
+            <div class="bbc-sub">Your 90-Day Safety Net Blueprint</div>
+            <div class="bbc-author" style="margin-top:10px">By Labyrinth</div>
+          </div>
+          <div><span class="avail-tag">Available Now ✓</span></div>
+        </div>
+      </div>
+      <div class="book-detail">
+        <h3>You're one emergency away from financial chaos. Let's fix that.</h3>
+        <p class="tagline">Most people know they should have an emergency fund. Almost nobody has one. This book changes that — with a clear, step-by-step 90-day plan that works even when money is tight.</p>
+        <div class="checklist-label">What you'll get</div>
+        <ul class="checklist">
+          <li><span class="checkmark"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></span>Calculate your exact emergency fund target based on real expenses</li>
+          <li><span class="checkmark"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></span>Find the "money leaks" draining your budget every month</li>
+          <li><span class="checkmark"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></span>Set up a savings system that basically runs itself</li>
+          <li><span class="checkmark"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></span>Week-by-week savings tracker for your 90-day build</li>
+          <li><span class="checkmark"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></span>Interactive workbook with chapter unlock system</li>
+          <li><span class="checkmark"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></span>The rules for what is (and isn't) a real emergency</li>
+        </ul>
+        <div class="sticky-tags" style="margin-bottom:6px">
+          <span class="sticky-tag y">💸 Personal Finance</span>
+          <span class="sticky-tag g">90-Day Plan</span>
+          <span class="sticky-tag b">Workbook Included</span>
+        </div>
+        <div class="buy-row">
+          <a href="https://gum.co/u/qcbof8hj" target="_blank" class="buy-btn-sketch buy-gumroad">Get on Gumroad ✏️</a>
+          <a class="buy-btn-sketch buy-raket" style="opacity:.5;cursor:not-allowed;">RaketPH — Coming Soon ⏳</a>
+          <a class="buy-btn-sketch buy-kdp" style="opacity:.5;cursor:not-allowed;">Amazon KDP — Coming Soon ⏳</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coming-section" id="coming">
+  <div class="coming-inner">
+    <div class="coming-header">
+      <div>
+        <div class="section-label">What's Coming</div>
+        <h2 class="section-title">More playbooks<br><span class="scratch">on the way.</span></h2>
+      </div>
+      <div class="coming-note">📌 these are all in the works — sign up to get notified when they drop!</div>
+    </div>
+    <div class="coming-grid">
+      <div class="coming-card cc1"><div class="pin"></div><div class="cc-niche">self-help & mindset</div><h3>The Discipline Playbook</h3><p>Build habits that actually stick — no willpower required. A 30-day system for rewiring how you work.</p><div class="coming-soon-label">Coming Soon</div></div>
+      <div class="coming-card cc2"><div class="pin"></div><div class="cc-niche">relationships</div><h3>The Boundaries Playbook</h3><p>Say no without guilt. Build relationships that give you energy instead of draining it dry.</p><div class="coming-soon-label">Coming Soon</div></div>
+      <div class="coming-card cc3"><div class="pin"></div><div class="cc-niche">health & wellness</div><h3>The Energy Playbook</h3><p>Sleep better, move smarter, eat for fuel. A sustainable guide to actually feeling good every day.</p><div class="coming-soon-label">Coming Soon</div></div>
+      <div class="coming-card cc4"><div class="pin"></div><div class="cc-niche">business & marketing</div><h3>The Side Hustle Playbook</h3><p>Turn your skills into a second income stream — even with a full-time job and zero spare time.</p><div class="coming-soon-label">Coming Soon</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="email-section" id="newsletter">
+  <div class="email-inner">
+    <div class="section-label">Stay in the Loop</div>
+    <h2 class="section-title" style="margin-bottom:0">Get notified when<br>new books <span class="scratch" style="color:var(--amber-l)">drop.</span></h2>
+    <p class="email-sub">Join the Labyrinth list. No spam — just launch announcements, free chapters, and exclusive discounts for subscribers.</p>
+    <a href="https://leninabontigao.gumroad.com/subscribe" target="_blank" class="btn-notify">Notify Me ✉️</a>
+    <p class="email-note">🔒 No spam ever. Unsubscribe anytime. Free forever.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#top" class="footer-logo">Lab<span>y</span>rinth</a>
+    <ul class="footer-links">
+      <li><a href="#books">Books</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#coming">Coming Soon</a></li>
+    </ul>
+    <p class="footer-copy">© <span id="yr"></span> Labyrinth. Made with ✏️ and a lot of coffee.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function scrollToSection(id) {
+  if (!id || id === '#' || id === '#top') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const el = document.querySelector(id);
+  if (!el) return;
+  const nav = document.querySelector('nav');
+  const navH = nav ? nav.offsetHeight : 0;
+  const top = el.getBoundingClientRect().top + window.pageYOffset - navH;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  e.preventDefault();
+  scrollToSection(link.getAttribute('href'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.niche-sticky,.coming-card,.about-text p,.highlight-box,.book-detail h3,.book-detail .tagline').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  el.style.transform = 'translateY(20px)';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
